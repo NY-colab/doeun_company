@@ -931,5 +931,28 @@ class Component extends DCLogic {
   }
 }
 </script>
+<script>
+  // A direct link may arrive before the studio portfolio has rendered.
+  (() => {
+    const id = location.hash.slice(1);
+    if (!['top', 'news', 'works', 'awards', 'class', 'grants', 'onscreen', 'inclass'].includes(id)) return;
+    const observer = new MutationObserver(scrollToSection);
+    function scrollToSection() {
+      const section = document.getElementById(id);
+      if (!section || !section.closest('#dc-root')) return;
+      observer.disconnect();
+      const align = () => {
+        if (location.hash === '#' + id) section.scrollIntoView({behavior:'instant',block:'start'});
+      };
+      requestAnimationFrame(() => {
+        align();
+        document.fonts.ready.then(align);
+      });
+    }
+    observer.observe(document.body, {childList:true, subtree:true});
+    scrollToSection();
+    setTimeout(() => observer.disconnect(), 12000);
+  })();
+</script>
 </body>
 </html>
