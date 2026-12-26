@@ -94,6 +94,7 @@
   #dc-root:has(.dc-shell) ~ .fallback { display:none; }
 </style>
 <script src="./support.js"></script>
+<!-- doeun-notion-sync:v1 -->
 </head>
 <body>
 <a class="jump" href="#top">본문으로 건너뛰기</a>
@@ -137,6 +138,12 @@
   .dc-social a:hover { background: var(--accent); border-color: var(--accent); color: #fff; transform: translateY(-2px); }
 
   /* ---- hero ---- */
+  .dc-more { display:flex; justify-content:center; margin-top:24px; }
+  .dc-more button { font:inherit; font-size:16px; color:var(--ink); font-weight:700; border:1px solid #cccdd6; border-radius:40px; padding:13px 32px; cursor:pointer; background:white; }
+  .dc-more button:hover { border-color:var(--ink); background:#f7f7fb; }
+  #awards .doeun-accordion-grid { align-items:start; }
+  .doeun-detail-note,.doeun-accordion-summary { color:#626474 !important; }
+  .doeun-accordion-title { word-break:keep-all; overflow-wrap:anywhere; text-wrap:pretty; }
   .dc-hero { padding: 10px 0 60px; border-bottom: 2px solid var(--ink); animation: doeunRise 0.6s ease both; }
   .dc-eyebrow { font-size: 14px; font-weight: 800; letter-spacing: 3px; color: var(--accent); }
   .dc-hero h1 { margin: 20px 0 0; font-size: clamp(42px, 6.2vw, 84px); font-weight: 800; letter-spacing: -2.8px; line-height: 0.98; }
@@ -429,7 +436,7 @@
       <header class="dc-sec-head" style="margin-bottom: 28px;">
         <span class="dc-sec-num">02</span>
         <h2>WORKS</h2>
-        <span class="dc-sec-sub">{{ count }} projects · 협업 &amp; 공모전</span>
+        <span class="dc-sec-sub">제작 기록 {{ count }}건 · 협업 &amp; 공모전</span>
       </header>
       {{ worksGrid }}
     </section>
@@ -462,9 +469,9 @@
         <header class="dc-sec-head">
           <span class="dc-sec-num">04</span>
           <h2>CLASS</h2>
-          <span class="dc-sec-sub">디지털문화예술교육 · {{ classCount }} programs</span>
+          <span class="dc-sec-sub">디지털문화예술교육 · 교육 기록 {{ classCount }}건</span>
         </header>
-        <p style="margin: 20px 0 14px; font-size: 15px; color: #9a9aa4; font-weight: 600;">관심 키워드를 선택하면 해당 수업만 모아 보여드려요</p>
+        <p style="margin: 20px 0 14px; font-size: 15px; color: #5a5a68; font-weight: 600;">관심 키워드를 선택하면 해당 수업만 모아 보여드려요</p>
         {{ tagDeck }}
         {{ classGrid }}
       </section>
@@ -526,7 +533,7 @@ class Component extends DCLogic {
     const fallbackThumb = (title, hidden) => h("span", { className: "doeun-thumb-fallback", "aria-hidden": hidden ? "true" : null }, title);
     const mediaThumb = (src, title, className, style) => h("span", { className: "doeun-card-media" + (className ? " " + className : ""), style: style || null },
       fallbackThumb(title, !!src),
-      src ? h("img", { src: src, alt: "", "aria-hidden": "true", loading: "lazy", referrerPolicy: "no-referrer", onError: (e) => { e.currentTarget.style.display = "none"; } }) : null
+      src ? h("img", { src: src, alt: "", "aria-hidden": "true", loading: "lazy", referrerPolicy: "no-referrer", onError: (e) => { e.currentTarget.style.display = "none"; e.currentTarget.parentElement.style.background = "#303044"; } }) : null
     );
     const accordionHeader = (key, metaText, title, summary, media, extraClass) => h("button", {
       type: "button",
@@ -545,44 +552,341 @@ class Component extends DCLogic {
     );
 
     const links = {
-      "1":  {"blog":"https://blog.naver.com/roadofsmile/224173037307","insta":"https://www.instagram.com/reel/DUAlLPxEWg-/","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d8106b075c4d4bcf49d0f"},
-      "2":  {"blog":"https://blog.naver.com/roadofsmile/224200309462","insta":"","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d814b89ffddf95240d16c"},
-      "3":  {"blog":"https://blog.naver.com/roadofsmile/224254349445","insta":"https://www.instagram.com/reel/DWiUwNxhnJT/","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d8137b042c9f44965a96b"},
-      "9":  {"blog":"https://blog.naver.com/roadofsmile/224233070484","insta":"https://www.instagram.com/reel/DV0MPJ0hKKB/","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d8120a219f50f151aa541"},
-      "10": {"blog":"https://blog.naver.com/roadofsmile/224224806920","insta":"https://www.instagram.com/reel/DVQYXdsEcLC/","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d81b78ea3cb66d9fbd1fa"},
-      "11": {"blog":"","insta":"","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d81319a7ed62d005c1566"},
-      "12": {"blog":"https://blog.naver.com/roadofsmile/224241716695","insta":"","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d81158ef2d2fb1a26d9a9"},
-      "13": {"blog":"https://blog.naver.com/roadofsmile/224254376860","insta":"","youtube":"https://www.youtube.com/shorts/cEdg96FAZP0","notion":"https://app.notion.com/p/344a6d3ca51d8199b33adc0acb3df1c9"},
-      "14": {"blog":"https://blog.naver.com/roadofsmile/224249653477","insta":"","youtube":"https://www.youtube.com/shorts/pNykXeuRmv0","notion":"https://app.notion.com/p/344a6d3ca51d816eb3addcdc9e5105cf"},
-      "16": {"blog":"https://blog.naver.com/roadofsmile/224240081331","insta":"","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d813fb5d7c51381e75b3a"},
-      "17": {"blog":"https://blog.naver.com/roadofsmile/224224850492","insta":"","youtube":"https://www.youtube.com/watch?v=Kl1OGMwI27Q","notion":"https://app.notion.com/p/344a6d3ca51d8107b877cbb77db3ee6c"},
-      "18": {"blog":"https://blog.naver.com/roadofsmile/224258015274","insta":"","youtube":"https://www.youtube.com/watch?v=remWDKgTSgk","notion":"https://app.notion.com/p/347a6d3ca51d80f099e4d96ef69d8e3f"},
-      "20": {"blog":"https://blog.naver.com/roadofsmile/224322650750","insta":"https://www.instagram.com/p/DZpMTUayaBV/","youtube":"https://youtu.be/ffLD2OC2c0w","notion":"https://app.notion.com/p/38aa6d3ca51d800f9078d3dc956d2fc4"},
-      "21": {"blog":"","insta":"","youtube":"","notion":"https://app.notion.com/p/379a6d3ca51d80969707c68b69d9da39"},
-      "24": {"blog":"https://blog.naver.com/roadofsmile/224214497598","insta":"https://www.instagram.com/p/DVKaOm3lEA2/","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d815d8b59fc864db890c0"},
-      "25": {"blog":"https://blog.naver.com/roadofsmile/224200166986","insta":"","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d8187bce0fa6ba04c5c01"},
-      "26": {"blog":"https://blog.naver.com/roadofsmile/224177752025","insta":"https://www.instagram.com/p/DUhjEjSD065/","youtube":"","notion":"https://app.notion.com/p/344a6d3ca51d81a2997ff1c2947345e2"},
-      "27": {"blog":"https://blog.naver.com/roadofsmile/224280000505","insta":"","youtube":"https://youtu.be/GCHh6HZ9OsE","notion":"https://app.notion.com/p/35ba6d3ca51d800e9a05e8d7a509fed0"},
-      "28": {"blog":"https://blog.naver.com/roadofsmile/224287719266","insta":"","youtube":"","notion":"https://app.notion.com/p/362a6d3ca51d806ba7f4e89608822ebe"},
-      "39": {"blog":"https://blog.naver.com/roadofsmile/224158149026","insta":"","youtube":"https://youtu.be/F6s84x_888s","notion":"https://app.notion.com/p/344a6d3ca51d81c48d54c212108ff54c"},
-      "41": {"blog":"https://blog.naver.com/roadofsmile/224158885247","insta":"","youtube":"https://www.youtube.com/watch?v=uZCx_zXeVSA","notion":"https://app.notion.com/p/344a6d3ca51d81189f59cadc6d0c8a3d"},
-      "42": {"blog":"https://blog.naver.com/roadofsmile/224172792742","insta":"","youtube":"https://youtu.be/CqwDhDqjswE","notion":"https://app.notion.com/p/344a6d3ca51d812491e9eb9121f15bff"},
-      "43": {"blog":"https://blog.naver.com/roadofsmile/224330592849","insta":"","youtube":"","notion":"https://app.notion.com/p/38ea6d3ca51d8145b0d6dae318f17093"},
-      "44": {"blog":"https://blog.naver.com/roadofsmile/224330456144","insta":"","youtube":"","notion":"https://app.notion.com/p/38ea6d3ca51d819583b9d4702b1b5e17"},
-      "45": {"blog":"https://blog.naver.com/roadofsmile/224301921477","insta":"https://www.instagram.com/p/DYywbBaxBp-/","youtube":"https://youtu.be/BQCKytEO1jI","notion":"https://app.notion.com/p/371a6d3ca51d8070bcddf254641828b6"},
-      "46": {"blog":"https://blog.naver.com/roadofsmile/224287752417","insta":"https://www.instagram.com/p/DXoFwrgDms0/","youtube":"https://www.youtube.com/shorts/e95Dok47b-Y","notion":"https://app.notion.com/p/362a6d3ca51d800a8776d035bfb65cb2"},
-      "47": {"blog":"https://blog.naver.com/roadofsmile/224333485645","insta":"","youtube":"","notion":"https://app.notion.com/p/220b1cea89db42178a9af60d2428722d"},
-      "48": {"blog":"https://blog.naver.com/roadofsmile/224343778029","insta":"","youtube":"https://www.youtube.com/shorts/iFQAv233TpY","notion":"https://app.notion.com/p/39ca6d3ca51d814ca535eb2352d8a248"},
-      "49": {"blog":"https://blog.naver.com/roadofsmile/224344578698","insta":"","youtube":"https://www.youtube.com/shorts/NNREhVf25UQ","notion":"https://app.notion.com/p/39ca6d3ca51d8154934bef26d08cdb91"}
+      "1": {
+        "blog": "https://blog.naver.com/roadofsmile/224173037307",
+        "insta": "https://www.instagram.com/reel/DUAlLPxEWg-/",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d8106b075c4d4bcf49d0f"
+      },
+      "2": {
+        "blog": "https://blog.naver.com/roadofsmile/224200309462",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d814b89ffddf95240d16c"
+      },
+      "3": {
+        "blog": "https://blog.naver.com/roadofsmile/224254349445",
+        "insta": "https://www.instagram.com/reel/DWiUwNxhnJT/",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d8137b042c9f44965a96b"
+      },
+      "9": {
+        "blog": "https://blog.naver.com/roadofsmile/224233070484",
+        "insta": "https://www.instagram.com/reel/DV0MPJ0hKKB/",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d8120a219f50f151aa541"
+      },
+      "10": {
+        "blog": "https://blog.naver.com/roadofsmile/224224806920",
+        "insta": "https://www.instagram.com/reel/DVQYXdsEcLC/",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d81b78ea3cb66d9fbd1fa"
+      },
+      "11": {
+        "blog": "",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d81319a7ed62d005c1566"
+      },
+      "12": {
+        "blog": "https://blog.naver.com/roadofsmile/224241716695",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d81158ef2d2fb1a26d9a9"
+      },
+      "13": {
+        "blog": "https://blog.naver.com/roadofsmile/224254376860",
+        "insta": "",
+        "youtube": "https://www.youtube.com/shorts/cEdg96FAZP0",
+        "notion": "https://app.notion.com/p/344a6d3ca51d8199b33adc0acb3df1c9"
+      },
+      "14": {
+        "blog": "https://blog.naver.com/roadofsmile/224249653477",
+        "insta": "",
+        "youtube": "https://www.youtube.com/shorts/pNykXeuRmv0",
+        "notion": "https://app.notion.com/p/344a6d3ca51d816eb3addcdc9e5105cf"
+      },
+      "16": {
+        "blog": "https://blog.naver.com/roadofsmile/224240081331",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d813fb5d7c51381e75b3a"
+      },
+      "17": {
+        "blog": "https://blog.naver.com/roadofsmile/224224850492",
+        "insta": "",
+        "youtube": "https://www.youtube.com/watch?v=Kl1OGMwI27Q",
+        "notion": "https://app.notion.com/p/344a6d3ca51d8107b877cbb77db3ee6c"
+      },
+      "18": {
+        "blog": "https://blog.naver.com/roadofsmile/224258015274",
+        "insta": "",
+        "youtube": "https://www.youtube.com/watch?v=remWDKgTSgk",
+        "notion": "https://app.notion.com/p/347a6d3ca51d80f099e4d96ef69d8e3f"
+      },
+      "20": {
+        "blog": "https://blog.naver.com/roadofsmile/224322650750",
+        "insta": "https://www.instagram.com/p/DZpMTUayaBV/",
+        "youtube": "https://youtu.be/ffLD2OC2c0w",
+        "notion": "https://app.notion.com/p/38aa6d3ca51d800f9078d3dc956d2fc4"
+      },
+      "21": {
+        "blog": "",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/379a6d3ca51d80969707c68b69d9da39"
+      },
+      "24": {
+        "blog": "https://blog.naver.com/roadofsmile/224214497598",
+        "insta": "https://www.instagram.com/p/DVKaOm3lEA2/",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d815d8b59fc864db890c0"
+      },
+      "25": {
+        "blog": "https://blog.naver.com/roadofsmile/224200166986",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d8187bce0fa6ba04c5c01"
+      },
+      "26": {
+        "blog": "https://blog.naver.com/roadofsmile/224177752025",
+        "insta": "https://www.instagram.com/p/DUhjEjSD065/",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/344a6d3ca51d81a2997ff1c2947345e2"
+      },
+      "27": {
+        "blog": "https://blog.naver.com/roadofsmile/224280000505",
+        "insta": "",
+        "youtube": "https://youtu.be/GCHh6HZ9OsE",
+        "notion": "https://app.notion.com/p/35ba6d3ca51d800e9a05e8d7a509fed0"
+      },
+      "28": {
+        "blog": "https://blog.naver.com/roadofsmile/224287719266",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/362a6d3ca51d806ba7f4e89608822ebe"
+      },
+      "39": {
+        "blog": "https://blog.naver.com/roadofsmile/224158149026",
+        "insta": "",
+        "youtube": "https://youtu.be/F6s84x_888s",
+        "notion": "https://app.notion.com/p/344a6d3ca51d81c48d54c212108ff54c"
+      },
+      "41": {
+        "blog": "https://blog.naver.com/roadofsmile/224158885247",
+        "insta": "",
+        "youtube": "https://www.youtube.com/watch?v=uZCx_zXeVSA",
+        "notion": "https://app.notion.com/p/344a6d3ca51d81189f59cadc6d0c8a3d"
+      },
+      "42": {
+        "blog": "https://blog.naver.com/roadofsmile/224172792742",
+        "insta": "",
+        "youtube": "https://youtu.be/CqwDhDqjswE",
+        "notion": "https://app.notion.com/p/344a6d3ca51d812491e9eb9121f15bff"
+      },
+      "43": {
+        "blog": "https://blog.naver.com/roadofsmile/224330592849",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/38ea6d3ca51d8145b0d6dae318f17093"
+      },
+      "44": {
+        "blog": "https://blog.naver.com/roadofsmile/224330456144",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/38ea6d3ca51d819583b9d4702b1b5e17"
+      },
+      "45": {
+        "blog": "https://blog.naver.com/roadofsmile/224301921477",
+        "insta": "https://www.instagram.com/p/DYywbBaxBp-/",
+        "youtube": "https://youtu.be/BQCKytEO1jI",
+        "notion": "https://app.notion.com/p/371a6d3ca51d8070bcddf254641828b6"
+      },
+      "46": {
+        "blog": "https://blog.naver.com/roadofsmile/224287752417",
+        "insta": "https://www.instagram.com/p/DXoFwrgDms0/",
+        "youtube": "https://www.youtube.com/shorts/e95Dok47b-Y",
+        "notion": "https://app.notion.com/p/362a6d3ca51d800a8776d035bfb65cb2"
+      },
+      "47": {
+        "blog": "https://blog.naver.com/roadofsmile/224333485645",
+        "insta": "",
+        "youtube": "",
+        "notion": "https://app.notion.com/p/220b1cea89db42178a9af60d2428722d"
+      },
+      "48": {
+        "blog": "https://blog.naver.com/roadofsmile/224343778029",
+        "insta": "",
+        "youtube": "https://www.youtube.com/shorts/iFQAv233TpY",
+        "notion": "https://app.notion.com/p/39ca6d3ca51d814ca535eb2352d8a248"
+      },
+      "49": {
+        "blog": "https://blog.naver.com/roadofsmile/224344578698",
+        "insta": "",
+        "youtube": "https://www.youtube.com/shorts/NNREhVf25UQ",
+        "notion": "https://app.notion.com/p/39ca6d3ca51d8154934bef26d08cdb91"
+      },
+      "29": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224171981428"
+      },
+      "30": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224164804969"
+      },
+      "31": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224164808427"
+      },
+      "32": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224156968969"
+      },
+      "34": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224164799924"
+      },
+      "35": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224172048351"
+      },
+      "36": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224172714382"
+      },
+      "37": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224159020410"
+      },
+      "38": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224158871359"
+      },
+      "40": {
+        "youtube": "",
+        "insta": "",
+        "notion": "",
+        "blog": "https://blog.naver.com/roadofsmile/224158813778"
+      },
+      "50": {
+        "blog": "https://blog.naver.com/roadofsmile/224365304469",
+        "insta": "https://www.instagram.com/p/DbZ42PSFZrJ/",
+        "youtube": "https://www.youtube.com/watch?v=d9CA4wc6zXw",
+        "notion": ""
+      },
+      "51": {
+        "blog": "https://blog.naver.com/roadofsmile/224379767977",
+        "insta": "",
+        "youtube": "https://www.youtube.com/watch?v=0CSy6bHRJkw",
+        "notion": ""
+      },
+      "52": {
+        "blog": "https://blog.naver.com/roadofsmile/224380652147",
+        "insta": "",
+        "youtube": "",
+        "notion": ""
+      },
+      "53": {
+        "blog": "https://blog.naver.com/roadofsmile/224385063772",
+        "insta": "",
+        "youtube": "",
+        "notion": ""
+      },
+      "54": {
+        "blog": "https://blog.naver.com/roadofsmile/224401407774",
+        "insta": "https://www.instagram.com/p/DcvIMHTiKAL/",
+        "youtube": "https://www.youtube.com/watch?v=o_pc0_q9aSc",
+        "notion": ""
+      },
+      "55": {
+        "blog": "https://blog.naver.com/roadofsmile/224407995059",
+        "insta": "https://www.instagram.com/p/DdBFEsukp1m/",
+        "youtube": "https://www.youtube.com/watch?v=5oeTlp6A5B8",
+        "notion": ""
+      },
+      "56": {
+        "blog": "https://blog.naver.com/roadofsmile/224415853098",
+        "insta": "",
+        "youtube": "",
+        "notion": ""
+      },
+      "57": {
+        "blog": "https://blog.naver.com/roadofsmile/224430664435",
+        "insta": "https://www.instagram.com/p/DclCEGzMTH2/",
+        "youtube": "",
+        "notion": ""
+      },
+      "58": {
+        "blog": "https://blog.naver.com/roadofsmile/224436571967",
+        "insta": "https://www.instagram.com/p/Dc0fZo1Mwjd/",
+        "youtube": "",
+        "notion": ""
+      },
+      "59": {
+        "blog": "https://blog.naver.com/roadofsmile/224444285994",
+        "insta": "",
+        "youtube": "",
+        "notion": ""
+      },
+      "60": {
+        "blog": "https://blog.naver.com/roadofsmile/224464698245",
+        "insta": "https://www.instagram.com/reel/DeGUcRRROHN/",
+        "youtube": "",
+        "notion": "",
+        "macc": "https://blog.naver.com/macc2030/224481740744"
+      },
+      "61": {
+        "blog": "https://blog.naver.com/roadofsmile/224465050771",
+        "insta": "https://www.instagram.com/p/DemRoZURPLO/",
+        "youtube": "",
+        "notion": ""
+      },
+      "62": {
+        "blog": "https://blog.naver.com/roadofsmile/224488265236",
+        "insta": "https://www.instagram.com/withyou3542/reel/Df8edkmE0Bj/",
+        "youtube": "https://www.youtube.com/watch?v=K1gMY5p6C3A",
+        "notion": ""
+      },
+      "63": {
+        "blog": "https://blog.naver.com/roadofsmile/224501739395",
+        "insta": "",
+        "youtube": "https://www.youtube.com/watch?v=fr0SRaEUs6c",
+        "notion": ""
+      },
+      "64": {
+        "blog": "https://blog.naver.com/roadofsmile/224514009045",
+        "insta": "",
+        "youtube": "https://www.youtube.com/watch?v=enzPvlqejpU",
+        "notion": ""
+      }
     };
 
     const meta = {
+      macc: { label: "행복청 공모전 수상작 소개", host: "blog.naver.com", icon: "B", bg: "#03c75a", fg: "#fff" },
       blog:    { label: "네이버 블로그 제작기", host: "blog.naver.com", icon: "B", bg: "#03c75a", fg: "#fff" },
       insta:   { label: "인스타그램", host: "instagram.com", icon: "◎", bg: "#E1306C", fg: "#fff" },
       youtube: { label: "유튜브 영상", host: "youtube.com", icon: "▶", bg: "#FF0000", fg: "#fff" },
       notion:  { label: "프로젝트 노트", host: "notion.com", icon: "N", bg: "#14141a", fg: "#fff" }
     };
-    const linkOrder = ["youtube", "insta", "blog"];
+    const linkOrder = ["youtube", "insta", "blog", "macc"];
     const linksFor = (n) => {
       const row = links[String(n)] || {};
       return linkOrder.filter(k => row[k]).map(k => ({ ...meta[k], url: row[k] }));
@@ -590,60 +894,332 @@ class Component extends DCLogic {
 
     // title/sub keyed by original thumbnail number (1–42)
     const titles = {
-      1:  ["5월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      2:  ["4월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      3:  ["3월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      4:  ["2월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      5:  ["1월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      6:  ["6월 트리의 세포들", "셀트리온 · 3D 헬스 시리즈"],
-      7:  ["5월 트리의 세포들", "셀트리온 · 3D 헬스 시리즈"],
-      8:  ["4월 트리의 세포들", "셀트리온 · 3D 헬스 시리즈"],
-      9:  ["3월 트리의 세포들", "셀트리온 · 3D 헬스 시리즈"],
-      10: ["2월 트리의 세포들", "셀트리온 · 3D 헬스 시리즈"],
-      11: ["1월 트리의 세포들", "셀트리온 · 3D 헬스 시리즈"],
-      12: ["천녹그로잉키즈 완밥송", "정관장 · 캠페인 송 애니메이션"],
-      13: ["베이비부머 라이트잡 · 근로자 편", "경기도일자리재단 · 정책 홍보"],
-      14: ["베이비부머 라이트잡 · 기업 편", "경기도일자리재단 · 정책 홍보"],
-      15: ["경기도형 주4.5일제 · 근로자 편", "경기도일자리재단 · 정책 홍보"],
-      16: ["경기도형 주4.5일제 · 기업 편", "경기도일자리재단 · 정책 홍보"],
-      17: ["산불 국민행동요령", "행정안전부 · 공공 캠페인"],
-      18: ["공동주택 화재 피난행동요령", "행정안전부 · 공공 캠페인"],
-      19: ["고향사랑 기부제", "행정안전부 · 공공 캠페인"],
-      20: ["구명조끼 해(海)주세요!", "해양수산부 · 안전 캠페인"],
-      21: ["민생회복 소비쿠폰", "행정안전부 · 공공 캠페인"],
-      22: ["청년마을 집단지성", "행정안전부 · 공공 캠페인"],
-      23: ["다행이의 플러스노트+", "행정안전부 · 공공 캠페인"],
-      24: ["미리내집 연계형 공공한옥", "SH공사 · 주택 정책 홍보"],
-      25: ["경기도 북토크 책동네31", "경기도 · 독서문화 캠페인"],
-      26: ["용인반도체 클러스터", "정직한 티라미수 TDY · 지역 산업"],
-      27: ["경기도 돌봄정책 아이가치 플러스", "경기도사회적경제원 · 정책 홍보"],
-      28: ["자립준비청년 청년그린편의점", "경기도사회적경제원 · 정책 홍보"],
-      29: ["우유팩 분리배출 캠페인", "도담마을사회적협동조합 · 환경"],
-      30: ["가족티 살 때는 빈스패밀리", "Beans Family · 브랜드 광고"],
-      31: ["2026 경기푸른미래관", "입사생 선발 홍보 애니메이션"],
-      32: ["감 살아있는 청도다!", "청도군 · 첫 AI 커머셜 숏폼"],
-      33: ["고향사랑 기부제", "행정안전부 · 공공 캠페인"],
-      34: ["아리와 함께 가요 Smart Farm", "농협 마스코트 ‘아리’ 뮤직비디오"],
-      35: ["Get on the E.G Tour Bus!", "경기관광 국제 AI 영상 공모전 · 입상작"],
-      36: ["경기도일자리재단 숏폼 시리즈", "주4.5일제 · 일자리포털 · 기술학교 외"],
-      37: ["Icarus on the Land", "BIAF × 대한적십자사 공모전 · 수상작"],
-      38: ["Soda Pop? : Drink your soul", "SNAC 성남시중독관리통합지원센터 · 수상작"],
-      39: ["강감찬 장군의 퇴근길", "GAGA 미디어센터관악 AI 공모전 · 수상작"],
-      40: ["새만금! 희망과 혁신의 땅", "새만금 AI 숏폼 공모전 · 수상작"],
-      41: ["있는 그대로 당신을 Dunkin'", "AI.INUS 광고 공모전 · 수상작"],
-      42: ["내 손 안의 정책 비서 혜택알리미", "행정안전부 소셜미디어기자단 · 시범제작"],
-      43: ["구명조끼 해(海)주세요! 여객선 편", "해양수산부 · 안전 캠페인"],
-      44: ["6월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      45: ["5월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      46: ["4월 셀리로그", "셀트리온 · 월간 마스코트 브이로그"],
-      47: ["사회연대경제 청년일경험 홍보영상", "행정안전부 · 청년 정책 홍보"],
-      48: ["구명조끼 해(海)주세요! 해수욕장 편", "해양수산부 · 안전 캠페인"],
-      49: ["구명조끼 해(海)주세요! 낚시어선 편", "해양수산부 · 안전 캠페인"]
+      "1": [
+        "5월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "2": [
+        "4월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "3": [
+        "3월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "4": [
+        "2월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "5": [
+        "1월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "6": [
+        "6월 트리의 세포들",
+        "셀트리온 · 3D 헬스 시리즈"
+      ],
+      "7": [
+        "5월 트리의 세포들",
+        "셀트리온 · 3D 헬스 시리즈"
+      ],
+      "8": [
+        "4월 트리의 세포들",
+        "셀트리온 · 3D 헬스 시리즈"
+      ],
+      "9": [
+        "3월 트리의 세포들",
+        "셀트리온 · 3D 헬스 시리즈"
+      ],
+      "10": [
+        "2월 트리의 세포들",
+        "셀트리온 · 3D 헬스 시리즈"
+      ],
+      "11": [
+        "1월 트리의 세포들",
+        "셀트리온 · 3D 헬스 시리즈"
+      ],
+      "12": [
+        "천녹그로잉키즈 완밥송",
+        "정관장 · 캠페인 송 애니메이션"
+      ],
+      "13": [
+        "베이비부머 라이트잡 · 근로자 편",
+        "경기도일자리재단 · 정책 홍보"
+      ],
+      "14": [
+        "베이비부머 라이트잡 · 기업 편",
+        "경기도일자리재단 · 정책 홍보"
+      ],
+      "15": [
+        "경기도형 주4.5일제 · 근로자 편",
+        "경기도일자리재단 · 정책 홍보"
+      ],
+      "16": [
+        "경기도형 주4.5일제 · 기업 편",
+        "경기도일자리재단 · 정책 홍보"
+      ],
+      "17": [
+        "산불 국민행동요령",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "18": [
+        "공동주택 화재 피난행동요령",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "19": [
+        "고향사랑 기부제",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "20": [
+        "구명조끼 해(海)주세요!",
+        "해양수산부 · 안전 캠페인"
+      ],
+      "21": [
+        "민생회복 소비쿠폰",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "22": [
+        "청년마을 집단지성",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "23": [
+        "다행이의 플러스노트+",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "24": [
+        "미리내집 연계형 공공한옥",
+        "SH공사 · 주택 정책 홍보"
+      ],
+      "25": [
+        "경기도 북토크 책동네31",
+        "경기도 · 독서문화 캠페인"
+      ],
+      "26": [
+        "용인반도체 클러스터",
+        "정직한 티라미수 TDY · 지역 산업"
+      ],
+      "27": [
+        "경기도 돌봄정책 아이가치 플러스",
+        "경기도사회적경제원 · 정책 홍보"
+      ],
+      "28": [
+        "자립준비청년 청년그린편의점",
+        "경기도사회적경제원 · 정책 홍보"
+      ],
+      "29": [
+        "우유팩 분리배출 캠페인",
+        "도담마을사회적협동조합 · 환경"
+      ],
+      "30": [
+        "가족티 살 때는 빈스패밀리",
+        "Beans Family · 브랜드 광고"
+      ],
+      "31": [
+        "2026 경기푸른미래관",
+        "입사생 선발 홍보 애니메이션"
+      ],
+      "32": [
+        "감 살아있는 청도다!",
+        "청도군 · 첫 AI 커머셜 숏폼"
+      ],
+      "33": [
+        "고향사랑 기부제",
+        "행정안전부 · 공공 캠페인"
+      ],
+      "34": [
+        "아리와 함께 가요 Smart Farm",
+        "농협 마스코트 ‘아리’ 뮤직비디오"
+      ],
+      "35": [
+        "Get on the E.G Tour Bus!",
+        "경기관광 국제 AI 영상 공모전 · 수상작"
+      ],
+      "36": [
+        "경기도일자리재단 숏폼 시리즈",
+        "주4.5일제 · 일자리포털 · 기술학교 외"
+      ],
+      "37": [
+        "Icarus on the Land",
+        "BIAF × 대한적십자사 공모전 · 수상작"
+      ],
+      "38": [
+        "Soda Pop? : Drink your soul",
+        "SNAC 성남시중독관리통합지원센터 · 수상작"
+      ],
+      "39": [
+        "강감찬 장군의 퇴근길",
+        "GAGA 미디어센터관악 AI 공모전 · 수상작"
+      ],
+      "40": [
+        "새만금! 희망과 혁신의 땅",
+        "새만금 AI 숏폼 공모전 · 수상작"
+      ],
+      "41": [
+        "있는 그대로 당신을 Dunkin'",
+        "AI.INUS 광고 공모전 · 수상작"
+      ],
+      "42": [
+        "내 손 안의 정책 비서 혜택알리미",
+        "행정안전부 소셜미디어기자단 · 시범제작"
+      ],
+      "43": [
+        "구명조끼 해(海)주세요! 여객선 편",
+        "해양수산부 · 안전 캠페인"
+      ],
+      "44": [
+        "6월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "45": [
+        "5월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "46": [
+        "4월 셀리로그",
+        "셀트리온 · 월간 마스코트 브이로그"
+      ],
+      "47": [
+        "사회연대경제 청년일경험 홍보영상",
+        "행정안전부 · 청년 정책 홍보"
+      ],
+      "48": [
+        "구명조끼 해(海)주세요! 해수욕장 편",
+        "해양수산부 · 안전 캠페인"
+      ],
+      "49": [
+        "구명조끼 해(海)주세요! 낚시어선 편",
+        "해양수산부 · 안전 캠페인"
+      ],
+      "50": [
+        "다행이와 부리부리의 폭염 6대 행동요령",
+        "행정안전부 · 안전 캠페인"
+      ],
+      "51": [
+        "제주 금능맛차롱의 뿔소라 핫도그",
+        "행정안전부 · 마을기업 홍보"
+      ],
+      "52": [
+        "마을기업 프렌즈",
+        "행정안전부 · AI 인스타툰"
+      ],
+      "53": [
+        "공항 갈 때 주차는 어쩌지?",
+        "다녀와 주차대행 · 브랜드 애니메이션"
+      ],
+      "54": [
+        "영업신고·사업자등록 통합신청",
+        "행정안전부·국세청 · 홍보 숏폼"
+      ],
+      "55": [
+        "청년 취득세 감면과 민생 혜택",
+        "행정안전부 · 정책 홍보"
+      ],
+      "56": [
+        "공공문제 해결 AI 경진대회",
+        "행정안전부 · 홍보 숏폼"
+      ],
+      "57": [
+        "애니메이션으로 풀어낸 건강식품 광고",
+        "바이렉타 근당대사 · 제작 이야기"
+      ],
+      "58": [
+        "퇴근도 제시간에 못 하는데 운동은 언제?",
+        "바이렉타 근당대사 · 브랜드 광고"
+      ],
+      "59": [
+        "바쁜 일상 속 건강관리",
+        "바이렉타 근당대사 · 브랜드 광고"
+      ],
+      "60": [
+        "여기는 국가상징구역!",
+        "행정중심복합도시건설청 · 공모전 수상작"
+      ],
+      "61": [
+        "얼쑤 World! Here We Go!",
+        "KOREAZ · 기후위기 공모전"
+      ],
+      "62": [
+        "2026 UN 전자정부평가",
+        "행정안전부 · 정책 홍보영상"
+      ],
+      "63": [
+        "어린이활동공간 확인검사",
+        "한국환경산업기술원 · 홍보영상"
+      ],
+      "64": [
+        "생활화학제품 시험·분석",
+        "한국환경산업기술원 · AI 애니메이션"
+      ]
     };
     // WORKS — Notion '대표 프로젝트' 게시 순서(최신순). 정렬 키 = 블로그 게시번호(logNo, 날짜와 단조 증가).
     //  게시일 미입력 + 쿼리 API(Business 전용) 제약으로, logNo가 확인된 항목은 정확히, 미확인 항목
     //  (6·15·22·33·37·38 등 일부)은 시리즈/연도 맥락으로 근사 배치했습니다.
-    const order = [49, 48, 47, 43, 44, 6, 20, 23, 21, 45, 19, 7, 46, 28, 27, 8, 18, 13, 3, 14, 12, 16, 15, 9, 17, 10, 24, 2, 25, 26, 33, 11, 1, 42, 36, 35, 29, 4, 5, 31, 30, 34, 22, 40, 41, 39, 32, 37, 38];
+    const order = [
+      64,
+      63,
+      62,
+      61,
+      60,
+      59,
+      58,
+      57,
+      56,
+      55,
+      54,
+      53,
+      52,
+      51,
+      50,
+      49,
+      48,
+      47,
+      43,
+      44,
+      6,
+      20,
+      23,
+      21,
+      45,
+      19,
+      7,
+      46,
+      28,
+      27,
+      8,
+      18,
+      13,
+      3,
+      14,
+      12,
+      16,
+      15,
+      9,
+      17,
+      10,
+      24,
+      2,
+      25,
+      26,
+      33,
+      11,
+      1,
+      42,
+      36,
+      35,
+      29,
+      4,
+      5,
+      31,
+      30,
+      34,
+      22,
+      40,
+      41,
+      39,
+      32,
+      37,
+      38
+    ];
     // 신규/동기화 항목 썸네일 URL/로컬 경로. 로컬 파일(assets/thumbs/N.jpg)이 없을 때 사용.
     // 비어 있으면 로컬 경로를 시도하고, 그것도 없으면 그라데이션+제목 카드로 폴백합니다.
     const workThumbs = {
@@ -653,7 +1229,22 @@ class Component extends DCLogic {
       "43": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjlfOCAg/MDAxNzgyNzEwODU3NzE2.WtYivD-SVI2nzPRLAlhq88qQO8rU3tg5EGBiQ54CLXwg.hyQyqHJIJp7iEZBgfcT9xe_spcGiP2YtOHuxsYQ3y2Yg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(16).png?type=w800",
       "44": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjlfMTU0/MDAxNzgyNzAyMjA0MDkx.y8_uBlP1lG3AeoJUaNJNHy5NO1iWuwVH61dUrl-yCJkg.hZS2AjRaYxO11hYP0_zvvEvx85tuKIuOCRZuBwtaAtkg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(15).png?type=w800",
       "45": "assets/thumbs/45.png",
-      "46": "assets/thumbs/46.png"
+      "46": "assets/thumbs/46.png",
+      "50": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MDJfMjc5/MDAxNzg1NjAyODU4OTM4.JGa03qg-JQIIcjDzL-358cMlaxA5vtA6TXAkp8bnPZsg.3Uc60_pUmUfrjWf3NjUFqvSboHh2poaIY1V-FQBWZE0g.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_%2818%29.png?type=w800",
+      "51": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MTVfMjcw/MDAxNzg2Nzk2Njk4NjUz.BB52gGEXKsVxxXZ-bKsAdBWlW1_kRVA2kbzMlYzuPl8g.9umIMM65HxQVxQBBc7Rp1BTl0oaOZ9rnBwapR1v9zhwg.PNG/29.png?type=w800",
+      "52": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MTZfMTU2/MDAxNzg2ODkxMDU5OTI2.ZhhpjgiLB_fBtp6bT2xNcDa7-XY0gyErfJz7l05nTREg.fKy9xgVvCYJhDhOgWcWlu3YzZt6FMG1_ykM2Kw7e4h8g.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(20).png?type=w800",
+      "53": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MjFfMTY1/MDAxNzg3MjQxOTgyMzQz.H1ec_CXWnDydA1wMwsTLXWOwaOejHVo13BmnLoz0u2cg.sOwU1eOuVkuiaEDLGcDeTd_8_ukyWscN0O38DKnWGpog.PNG/ChatGPT_Image_2026%EB%85%84_8%EC%9B%94_21%EC%9D%BC_%EC%98%A4%EC%A0%84_01_03_22.png?type=w800",
+      "54": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MDNfMTY2/MDAxNzg4NDEzNzUwODk1.D1s1TMe6Psb_8OTvWlhYsfC-A4tE2S0NPeJxxPg29zog.HMDGxTw3ptGLM23akBdpI-PJxdvXfFWqFnQ_adSKc2Ug.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_%2824%29.png?type=w800",
+      "55": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MTFfMTE3/MDAxNzg5MDg3MzU0NTA5.Pa3MlF0KXR_F9ME8_F6litz-vFEBkziNp3Z6eXPsXPYg.ZoCaW-kbMF29i7YHbFnT54l1Ktd6XvitLLmux4D93vkg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(25).png?type=w800",
+      "56": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MThfMjMw/MDAxNzg5Njk4Nzg3MjE4.cL0-WeCyc4r2TUd2PKX3RmS-eBf4T4yDtiILGVD44_Ug.4hsYev8RxASHhx4OaXZdDnFaF9rB9p00y9l1cctC39sg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(27).png?type=w800",
+      "57": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDNfMzIg/MDAxNzkxMDM4NzI3NjAz.-Se5NfKRT3vUD9ci0b1QsYKa9Hd5t7z1LUmIdbaubzEg.pDql3m3jIER3pev95thp4-sX3o0JlwyKuBD6ojzPSjYg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_%2825%29.png?type=w800",
+      "58": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDlfMTIg/MDAxNzkxNTUwMzU2NTc2.icw-7A37kPZxBg7aJI5DR1CxCwxZtGiZORdouBQn3aIg.zABesj61kmxXdddwq2_C0jjVR4PeRYkgVZq4PPWAkyEg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(26).png?type=w800",
+      "59": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTdfMjg1/MDAxNzkyMTY4Mjk1MzE5.-i7AC1qbg5TL4uXfAPS8ZkdziUtqVSzcMhD83YrUz-cg.ACnS0PUE7nIrvoVx5RzIIaFx_CbRfK5s5j9QyXpM01gg.PNG/%EB%8F%84%EC%9D%80%EC%BB%B4%ED%8D%BC%EB%8B%88_%EC%8D%B8%EB%84%A4%EC%9D%BC_(27).png?type=w800",
+      "60": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMDRfMjA3/MDAxNzkzNzcwMDk4NzMw.dKgn9pcOIWEqZNypG-Yzrynr0piNXaBBIYC5s4zmxc4g.L5bYp7_IBykYD4K9hJy-tMDgzJMOznS3pWT71BrQttYg.PNG/%EC%97%AC%EA%B8%B0%EB%8A%94_%EA%B5%AD%EA%B0%80%EC%83%81%EC%A7%95%EA%B5%AC%EC%97%AD_%EC%8D%B8%EB%84%A4%EC%9D%BC_with.png?type=w800",
+      "61": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMDRfMjUg/MDAxNzkzNzg3ODg2MTUx.5Hr8CLVpSkQ5CXHx9cWsQ69z-j7EdUieeA73tZzZ6C4g.UsUzeHsKycd3xItgwvaQcRH5zDx8Bheo2e1cnkGfteMg.PNG/%EC%96%BC%EC%91%A4_World_Here_We_Go_%EC%8D%B8%EB%84%A4%EC%9D%BC_%EC%88%98%EC%A0%95.png?type=w800",
+      "62": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMjNfMyAg/MDAxNzk1NDA0MDA0NzY4.EBjN9IqeljkC9whoKYPc1-Q5xGdXVNiSilez7F4jqt8g.NUHvGBcRKsv-4LVGyWuL2bGNL99goiKEp5yh5A2AowMg.PNG/thumb_user.png?type=w800",
+      "63": "https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDJfOSAg/MDAxNzk2MjA4ODMxMzc5.5aYMnX1KMOAhcURC3y_-jBEUjadiqcQIGr6VsdtCkFUg.rjQnyU2q0lhNvRzj_ySdQ9xujniase6MsATlOwjJqsAg.PNG/keiti_thumbnail.png?type=w800",
+      "64": "https://mblogthumb-phinf.pstatic.net/MjAyNjEyMTNfMjY5/MDAxNzk3MDkyMTk3MjUx.iiA_Pu054fnF6iMSvHc3tTtKIHXjmjskXiruudHBmkUg.zeVO00DT-tI_tr8NL6P4s32jWCqNwBkdzMOfEKRpuAQg.PNG/%EC%83%9D%ED%99%9C%ED%99%94%ED%95%99%EC%A0%9C%ED%92%88_%EC%8B%9C%ED%97%98%EB%B6%84%EC%84%9D_%EC%8D%B8%EB%84%A4%EC%9D%BC.png?type=w800"
     };
     const projects = order.map((n) => {
       const ls = linksFor(n);
@@ -662,7 +1253,7 @@ class Component extends DCLogic {
 
     const workCard = (p) => {
       const key = "work-" + p.id;
-      const links = p.links.slice(0, 3);
+      const links = p.links;
       return h("article", { key: key, className: accordionClass(key, "doeun-tile-card") },
         accordionHeader(key, p.sub, p.title, p.linkCount ? "관련 링크 " + p.linkCount + "건" : "프로젝트 자료 준비 중", mediaThumb(p.img, p.title, "doeun-work-thumb")),
         panel(key,
@@ -676,7 +1267,22 @@ class Component extends DCLogic {
         )
       );
     };
-    const worksGrid = h("div", { className: "doeun-accordion-grid" }, projects.map((p) => workCard(p)));
+    const gallery = (key, name, entries, card) => {
+      const n = Math.min(entries.length, this.state[key] || 6);
+      const remains = entries.length - n;
+      const expand = () => {
+        this.setState({ [key]: n + 6 });
+        requestAnimationFrame(() => {
+          const tile = document.querySelectorAll(key === "workLimit" ? "#works .doeun-tile-card" : "#class .doeun-tile-card")[n];
+          if (tile) { tile.querySelector("button").focus({preventScroll:true}); tile.scrollIntoView({block:"start",behavior:"instant"}); }
+        });
+      };
+      return h("div", null,
+        h("div", { className:"doeun-accordion-grid" }, entries.slice(0,n).map(card)),
+        entries.length > 6 ? h("div", {className:"dc-more"}, h("button", {type:"button", onClick: remains ? expand : () => this.setState({[key]:6})}, remains ? name + " 더 보기  ·  " + n + " / " + entries.length : name + " 접기")) : null
+      );
+    };
+    const worksGrid = gallery("workLimit","제작 기록",projects,workCard);
 
     // Modal rendered via createElement so it only exists when open (no literal-hole img on first paint)
     let modalEl = null;
@@ -742,71 +1348,230 @@ class Component extends DCLogic {
 
     // AWARDS — Notion 'Kim Na Yeong' 프로필의 '작품 수상 및 선정' 기준 (연도별)
     const awardsData = [
-      { year: "2026", works: [
-        { title: "「온소리 자막 in YouTube」 · 소리모이 팀장 김나영", lines: [
-          { org: "전국미디어센터협의회 2026 「모두의 AI 라운지(수도권)」 〈마이 AI 랩〉", tag: "대상" },
-          { org: "과학기술정보통신부·한국지능정보사회진흥원(NIA) 「2026 모두의 AI 성장사다리」", tag: "수상", note: "Top-Tier 프로젝트" }
-        ] },
-        { title: "AI 뮤지컬 애니메이션 〈아기장수 우투리 : Re-Bloom〉", lines: [
-          { org: "New York International Film Awards", tag: "Winner", note: "Best AI Film · Best Musical Film · Best 1st Time Director" },
-          { org: "AI Film Awards in Cannes", tag: "Official Selection" },
-          { org: "KACF 2nd Korea AI Film Festival", tag: "Official Selection" },
-          { org: "CKAIFF Chungkang International AI Genre Film Festival", tag: "Official Selection" },
-          { org: "AFRICA AI CREATIVITY WEEK & AWARDS in Morocco", tag: "Finalist" },
-          { org: "Veterans Media Showcase in Florida", tag: "Honorable Mention" }
-        ] },
-        { title: "AI 애니메이션 〈여우야 여우야〉 (My Dear, Fox!)", lines: [
-          { org: "2026 넥스트 AI 영화제 · 비경쟁 부문 넥스트 프리즘", tag: "선정" },
-          { org: "2026 부천국제애니메이션페스티벌 · The-Emergence: Beyond the First Frame", tag: "전시" },
-          { org: "2026 IEEE ICIP · Arts Demo Booth", tag: "전시" },
-          { org: "중앙대학교 첨단영상대학원 × 서울시 RISE 창조산업 제작지원작", tag: "선정" }
-        ] },
-        { title: "AI 애니메이션 뮤직비디오 〈화유천년홍〉 (Baekje: The Thousand-Year Bloom)", lines: [
-          { org: "Naija AI Film Festival · Best AI Music Video", tag: "후보" },
-          { org: "Seoul International AI Film Festival", tag: "Official Selection" },
-          { org: "AI FilmFest Serbia", tag: "Official Selection" }
-        ] },
-        { title: "지역설화 AI 애니메이션 뮤직비디오 〈Dada Suwon 多多水原〉 · 총괄 PD", lines: [
-          { org: "2026 수원문화재단 수원미디어센터 지역미디어사업", tag: "선정", note: "제작 중" }
-        ] },
-        { title: "AI 애니메이션 뮤직비디오 〈Get on the EG Tour Bus!〉", lines: [
-          { org: "경기관광 국제 AI 영상 공모전 · 해외 경기관광 부문", tag: "수상" }
-        ] }
-      ] },
-      { year: "2025", works: [
-        { title: "AI 애니메이션 〈Icarus on the Land〉", lines: [
-          { org: "BIAF 부천국제애니메이션페스티벌 × 제6회 재난복원력 애니메이션 공모전", tag: "수상" },
-          { org: "2025 부천국제애니메이션페스티벌 기간 작품 상영", tag: "상영" },
-          { org: "AI 영상 전문 스트리밍 사이트 OvAI", tag: "초청" }
-        ] },
-        { title: "AI 애니메이션 CF 〈있는 그대로 당신을, Dunkin'〉", lines: [
-          { org: "AI.INUS 광고 공모전 · 영상 부문", tag: "수상" }
-        ] },
-        { title: "스톱모션 애니메이션 〈HELLEBORUS〉 · 기획 PD", lines: [
-          { org: "2025 BIAF 부천국제애니메이션페스티벌 단편제작지원작", tag: "선정" }
-        ] },
-        { title: "AI 애니메이션 뮤직비디오 〈강감찬 장군의 퇴근길〉", lines: [
-          { org: "GAGA 관악문화재단 & 미디어센터관악 생성형 AI 공모전 · 영상 부문", tag: "수상" },
-          { org: "서울대학교 전시 〈AI Insight〉 작품 상영", tag: "상영" }
-        ] },
-        { title: "AI 애니메이션 뮤직비디오 〈희망과 혁신의 땅, 새만금!〉", lines: [
-          { org: "새만금개발청 'AI로 그리는 새만금의 매력' 공모전 & 국민심사", tag: "수상" }
-        ] },
-        { title: "AI 숏폼 애니메이션 〈Soda Pop?: 당신의 영혼을 마시는 불법 약물〉", lines: [
-          { org: "SNAC 성남중독관리통합지원센터 'AI 활용 중독예방콘텐츠' 공모전", tag: "수상" }
-        ] },
-        { title: "스톱모션 애니메이션 〈Dessert War〉 · 작가·기획 PD", lines: [
-          { org: "2025 한국콘텐츠진흥원 뉴콘텐츠기업지원센터 멤버십기업 프로젝트 IP", tag: "선정" },
-          { org: "2025 성남문화재단 청년예술활동지원", tag: "선정" },
-          { org: "2025 SPP 국제콘텐츠마켓", tag: "진출" }
-        ] }
-      ] }
+      {
+        "year": "2026",
+        "works": [
+          {
+            "title": "「온소리 자막 in YouTube」 · 소리모이 팀장 김나영",
+            "lines": [
+              {
+                "org": "전국미디어센터협의회 2026 「모두의 AI 라운지(수도권)」 〈마이 AI 랩〉",
+                "tag": "대상"
+              },
+              {
+                "org": "과학기술정보통신부·한국지능정보사회진흥원(NIA) 「2026 모두의 AI 성장사다리」",
+                "tag": "수상",
+                "note": "Top-Tier 프로젝트"
+              }
+            ]
+          },
+          {
+            "title": "AI 뮤지컬 애니메이션 〈아기장수 우투리 : Re-Bloom〉",
+            "lines": [
+              {
+                "org": "New York International Film Awards",
+                "tag": "Winner",
+                "note": "Best AI Film · Best Musical Film · Best 1st Time Director"
+              },
+              {
+                "org": "AI Film Awards in Cannes",
+                "tag": "Official Selection"
+              },
+              {
+                "org": "SIGGRAPH Asia AI Film Frontiers",
+                "tag": "Semi-Finalist"
+              },
+              {
+                "org": "KACF 2nd Korea AI Film Festival",
+                "tag": "Official Selection"
+              },
+              {
+                "org": "CKAIFF Chungkang International AI Genre Film Festival",
+                "tag": "Official Selection"
+              },
+              {
+                "org": "AFRICA AI CREATIVITY WEEK & AWARDS in Morocco",
+                "tag": "Finalist"
+              },
+              {
+                "org": "Veterans Media Showcase in Florida",
+                "tag": "Honorable Mention"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 〈여우야 여우야〉 (My Dear, Fox!)",
+            "lines": [
+              {
+                "org": "2026 넥스트 AI 영화제 · 비경쟁 부문 넥스트 프리즘",
+                "tag": "선정"
+              },
+              {
+                "org": "2026 부천국제애니메이션페스티벌 · The-Emergence: Beyond the First Frame",
+                "tag": "전시"
+              },
+              {
+                "org": "2026 IEEE ICIP · Arts Demo Booth",
+                "tag": "전시"
+              },
+              {
+                "org": "중앙대학교 첨단영상대학원 × 서울시 RISE 창조산업 제작지원작",
+                "tag": "선정"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 뮤직비디오 〈화유천년홍〉 (Baekje: The Thousand-Year Bloom)",
+            "lines": [
+              {
+                "org": "Naija AI Film Festival · Best AI Music Video",
+                "tag": "후보"
+              },
+              {
+                "org": "Seoul International AI Film Festival",
+                "tag": "Official Selection"
+              },
+              {
+                "org": "AI FilmFest Serbia",
+                "tag": "Official Selection"
+              }
+            ]
+          },
+          {
+            "title": "지역설화 AI 애니메이션 뮤직비디오 〈Dada Suwon 多多水原〉 · 총괄 PD",
+            "lines": [
+              {
+                "org": "2026 수원문화재단 수원미디어센터 지역미디어사업",
+                "tag": "선정"
+              },
+              {
+                "org": "2026 경기문화재단 경기마을미디어 공모전 〈효암(孝巖)〉",
+                "tag": "신인상",
+                "note": "김나영 연출·제작"
+              },
+              {
+                "org": "2026 경기문화재단 경기마을미디어 공모전 〈바보사위의 글짓기〉",
+                "tag": "최우수상",
+                "note": "김나영 기획·스토리 자문"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 뮤직비디오 〈여기는 국가상징구역!〉",
+            "lines": [
+              {
+                "org": "행정중심복합도시건설청 「모두가 함께 만드는 국가상징구역 숏폼 영상 공모전」",
+                "tag": "수상",
+                "macc": "https://blog.naver.com/macc2030/224481740744"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 뮤직비디오 〈Get on the EG Tour Bus!〉",
+            "lines": [
+              {
+                "org": "경기관광 국제 AI 영상 공모전 · 해외 경기관광 부문",
+                "tag": "수상"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "year": "2025",
+        "works": [
+          {
+            "title": "AI 애니메이션 〈Icarus on the Land〉",
+            "lines": [
+              {
+                "org": "BIAF 부천국제애니메이션페스티벌 × 제6회 재난복원력 애니메이션 공모전",
+                "tag": "수상"
+              },
+              {
+                "org": "2025 부천국제애니메이션페스티벌 기간 작품 상영",
+                "tag": "상영"
+              },
+              {
+                "org": "AI 영상 전문 스트리밍 사이트 OvAI",
+                "tag": "초청"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 CF 〈있는 그대로 당신을, Dunkin'〉",
+            "lines": [
+              {
+                "org": "AI.INUS 광고 공모전 · 영상 부문",
+                "tag": "수상"
+              }
+            ]
+          },
+          {
+            "title": "스톱모션 애니메이션 〈HELLEBORUS〉 · 기획 PD",
+            "lines": [
+              {
+                "org": "2025 BIAF 부천국제애니메이션페스티벌 단편제작지원작",
+                "tag": "선정"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 뮤직비디오 〈강감찬 장군의 퇴근길〉",
+            "lines": [
+              {
+                "org": "GAGA 관악문화재단 & 미디어센터관악 생성형 AI 공모전 · 영상 부문",
+                "tag": "수상"
+              },
+              {
+                "org": "서울대학교 전시 〈AI Insight〉 작품 상영",
+                "tag": "상영"
+              }
+            ]
+          },
+          {
+            "title": "AI 애니메이션 뮤직비디오 〈희망과 혁신의 땅, 새만금!〉",
+            "lines": [
+              {
+                "org": "새만금개발청 'AI로 그리는 새만금의 매력' 공모전 & 국민심사",
+                "tag": "수상"
+              }
+            ]
+          },
+          {
+            "title": "AI 숏폼 애니메이션 〈Soda Pop?: 당신의 영혼을 마시는 불법 약물〉",
+            "lines": [
+              {
+                "org": "SNAC 성남중독관리통합지원센터 'AI 활용 중독예방콘텐츠' 공모전",
+                "tag": "수상"
+              }
+            ]
+          },
+          {
+            "title": "스톱모션 애니메이션 〈Dessert War〉 · 작가·기획 PD",
+            "lines": [
+              {
+                "org": "2025 한국콘텐츠진흥원 뉴콘텐츠기업지원센터 멤버십기업 프로젝트 IP",
+                "tag": "선정"
+              },
+              {
+                "org": "2025 성남문화재단 청년예술활동지원",
+                "tag": "선정"
+              },
+              {
+                "org": "2025 SPP 국제콘텐츠마켓",
+                "tag": "진출"
+              }
+            ]
+          }
+        ]
+      }
     ];
-    const awardWin = (t) => t === "대상" || t === "Winner" || t === "수상";
+    const awardWin = (t) => t === "신인상" || t === "최우수상" || t === "대상" || t === "Winner" || t === "수상";
     const awardLineEl = (l, i) => h("div", { key: i, className: "doeun-detail-line" },
       h("div", { className: "doeun-detail-body" },
         h("span", { className: "doeun-detail-title" }, l.org),
-        l.note ? h("span", { className: "doeun-detail-note" }, l.note) : null
+        l.note ? h("span", { className: "doeun-detail-note" }, l.note) : null,
+        l.macc ? h("a", { href: l.macc, target: "_blank", rel: "noopener", className: "dc-source" }, meta.macc.label) : null
       ),
       l.tag ? h("span", { className: "doeun-award-badge" + (awardWin(l.tag) ? " is-win" : "") }, l.tag) : null
     );
@@ -821,7 +1586,7 @@ class Component extends DCLogic {
       awardsData.map((grp, gi) => h("div", { key: gi },
         h("div", { className: "dc-award-year" },
           h("strong", null, grp.year),
-          h("span", null, grp.works.length + " works")
+          h("span", null, grp.works.length + "개 작품·프로젝트")
         ),
         h("div", { className: "doeun-accordion-grid" },
           grp.works.map((w, wi) => awardWorkEl(w, wi, grp.year))
@@ -849,48 +1614,500 @@ class Component extends DCLogic {
       "224256904047": "https://blogthumb.pstatic.net/MjAyNjA0MThfMTQz/MDAxNzc2NTAxMTIzNDkx.6Ltzrrn5SrgnC6SUvaCSGtsNvVk_38sRu2s68Uqy6Kkg.RH2oYkDlPnVdqo5dWHn7jGCl5PY_nI91Uy7ziFb8JR0g.PNG/900_1_20260418_172447_0000.png?type=w1",
       "224281534381": "https://blogthumb.pstatic.net/MjAyNjA1MTFfMTE3/MDAxNzc4NDY1NDk5ODI3.lmkBBMb3xexr2PcZYq9EV8as-TW3RSHio0d6S2PwzUog.Gc3OnV9j57JiSernQ2_65bQBwQVf2VJGmlEOO5x6qMIg.PNG/AI_Travel_Guide_Workshop_%282%29_1.png?type=w1",
       "224265796519": "https://blogthumb.pstatic.net/MjAyNjA0MjZfMjEw/MDAxNzc3MTk2NjcxNzk3.wZbL9uEGbyAy97GIYfG-iV9aR40MJPDed7bJAoMxoEMg.a5fSyPOg-epNwGn49amoGhRxfadewsXBX4qDUZDiqd0g.PNG/1.png?type=w1",
-      "224257806625": "https://blogthumb.pstatic.net/MjAyNjA0MThfMjk2/MDAxNzc2NTAzMzkxNzI1.-62jTfQJlyLOo0Nr_SOdJa0w3fwHvwk1DUWGh3Wa3NYg.uYkjJl_CeZk-UBITQdTe7F2MqXqj80i59Vt6rvfeLFwg.PNG/900_1_20260418_175006_0000.png?type=w1"
+      "224257806625": "https://blogthumb.pstatic.net/MjAyNjA0MThfMjk2/MDAxNzc2NTAzMzkxNzI1.-62jTfQJlyLOo0Nr_SOdJa0w3fwHvwk1DUWGh3Wa3NYg.uYkjJl_CeZk-UBITQdTe7F2MqXqj80i59Vt6rvfeLFwg.PNG/900_1_20260418_175006_0000.png?type=w1",
+      "224500331560": "https://mblogthumb-phinf.pstatic.net/MjAyNjEyMDFfNzQg/MDAxNzk2MTMwMzExOTY5.sFUTtiliCiPupwWUTLedj_wOWcgbq5Q24UdT_GWmfIog.n7hhC8TJLnF1aKw45_FKrFOWM4Je1JRn1US0b6WiXQ0g.PNG/ChatGPT_%EC%9D%B4%EB%AF%B8%EC%A7%80_2026%EB%85%84_12%EC%9B%94_1%EC%9D%BC_%EC%98%A4%EC%A0%84_03_55_46-1.png?type=w800",
+      "224493910346": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMjdfMjEz/MDAxNzk1NzExNDQ1OTQz.Ua4gCY2NTtkkL1DugHOQOeqFEvrOz2s7-IDy008OTzIg.j5d3GG4Nh-YUUP9S1rMr3J8rIm1-fuwcqCdjYDPBezYg.PNG/01_cover.png?type=w800",
+      "224493938008": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMjdfMjkw/MDAxNzk1NzE2MjEyNDQ2.m0TdsgLh2QHtUBuBmSK5-qqr-Ito6oyBXYK_rxibhzgg.YhnjuidGDdCXK1i_x9z9tWlmyYPVAFK5j3eaB4Ula7gg.PNG/01.png?type=w800",
+      "224487723652": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMjNfMjc0/MDAxNzk1MzcwODI4MzQ2.1qBN1PkKOSH8Imzd7nLwxtgqXuyeVae1qw5yzqF8VZwg.lcNx5bibAW6atikVk7qQBKT3m_R-JD4klxpjum2UkYEg.PNG/01.png?type=w800",
+      "224477381633": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMTVfMjMg/MDAxNzk0NjcwMjIyMTM4.adKaxmZ6ZBOXhoaXKsLcG9hP9KkCroyxryuK09VFo8gg.WwU8LmUfaozvfq6kIJw10OMxNMI91rOsg8H6iQwMZQEg.PNG/AI_________________.png?type=w800",
+      "224477360916": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMTVfMTEz/MDAxNzk0NjY5MzI1MDU2.a4pvXR44QCOdaX22eYGgs7cl68M_07KzbgqTLh8Zn2Qg.gDtYs2QtZn1B-dy9kDQOYSoKTfRccQPRheSP6FsD5NUg.PNG/file_000000002db8820988fc7eee37e31678.png?type=w800",
+      "224476590791": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMTRfMjgx/MDAxNzk0NjE0NzQ1NTgw.26OqxGYg67f9qldOoS07tu8ZEf1qHS9JFM9ja4oCQ2Ig.k5-lDsll34GAqOT8zkudUxmyO64DyUNj2SZ4cACIK_Yg.PNG/01___.png?type=w800",
+      "224467371567": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMDZfMTA1/MDAxNzkzOTUwMDk5OTYy.J3DcFuorro7Aha50Et_TXpqy90REA5bSCFffVq1eCvYg.hY4P3E4qxVd5IBaEdrwnAsBdmq0SH38SnTOXatManBQg.PNG/__AI__________________.png?type=w800",
+      "224464156631": "https://mblogthumb-phinf.pstatic.net/MjAyNjExMDRfMTIg/MDAxNzkzNzIzMzE2ODAz.9fKrm8Cq952U2dcfI_tuwQYVl2HbclqvznJGDYqMkVMg.LBYP0cCDL5zdpWqPvUwKh8_t_d6hlze6q5HVPQJQGXwg.PNG/ChatGPT_____2026__11__3_____11_31_52-1.png?type=w800",
+      "224459228472": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMzBfMjUy/MDAxNzkzMzQ2NDg3MjU1.aRHeDVJtZFVBgxrFfQrSIKDFl1XQ55_udqHtgeqvxnYg.9kH1Ux_G5BHm9cgd5Rwhii5jXqbfVGVvKpl4QW6qpPMg.PNG/01___________________.png?type=w800",
+      "224457747174": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjlfMjg5/MDAxNzkzMjQzMjQyNTM4._OdOnxR9_s71vZ0zSf3IdYel7Owjv4MmFc9anqYc-Lwg.4E6EeCzSEJ0RLpIdMhv1dsxibFASO5BL_D8iX1vF4ukg.PNG/ChatGPT_____2026__10__29_____10_10_48-1.png?type=w800",
+      "224450908980": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMjNfODEg/MDAxNzkyNzA5Nzc5ODU0.6F_YM-mHdRzRcQFi4d2_duGLRNx7D-53BoVm2o7Kqv8g.aNMh00vwJ4N2pXLb5iZbCz04CCUAEl9f_1yG40VraU0g.PNG/01________.png?type=w800",
+      "224444331798": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTdfOTAg/MDAxNzkyMTc0NzA5NTc4.kBLJyiwgAo0DcB9WDwwdUQdds59XStpaFte6HNCNH1Yg.t2YxhanCO7uC_3tRnCuONFIqMedoxH8_E8zc6YjY20Ug.PNG/AI_%EC%8A%A4%ED%86%B1%EB%AA%A8%EC%85%98_%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98_%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%84%B0.png?type=w800",
+      "224444216627": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMTZfMjQ5/MDAxNzkyMTU5NDQ4NjYy.G6_X_jid57J_YSsqb91bG-zdBQrr-JnJQ6WixRr3zRog.-Rh742SIJsNASQtBHLYpABWEmaIpeL9Kgl42UiEXntcg.PNG/900_20261016_221140_0000.png?type=w800",
+      "224436740028": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDlfMTgy/MDAxNzkxNTU1OTA3NTg0.wovi6jtj_qKGBu8QnuYT7HRz8bw22vKMtjtXzvxFINgg.e0J8F2c4Nr2uPToh50X2WCC9HCbhXMBk2xQxoJaioZog.JPEG/MEITU_20261009_120654810.jpg?type=w800",
+      "224434725524": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDhfMjI1/MDAxNzkxMzkyMDAzMzkw.70a4XUcrzbrDankOdFJee7SbIYV1YxUwgyxrz_MmsDAg.lvb5PaKtpD-5VItcd9uo2Net1myBYade5lloTYhZlFwg.PNG/01_cover.png?type=w800",
+      "224430644762": "https://mblogthumb-phinf.pstatic.net/MjAyNjEwMDNfMjYg/MDAxNzkxMDM1MzE5OTI1.JDs0y3QuXLljpIq9Jl_IBjwiWni30rkY3miXaGoZHNwg.NxiYc5--rNaLitroAQ-WO2J2_h1pQ-wxwPa9c6qGEYMg.PNG/1.png?type=w800",
+      "224421459653": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MjRfMjMz/MDAxNzkwMTg1NzIwNTIz.SG55LCQSftbQCZp38uJ1uNSYH-stdGLyA5A6rmBgrtgg.AH1hb_fC05M1X3LJjZjz85ZH9gmIUzFiqa5BnA0agNEg.PNG/ChatGPT_Image_2026%EB%85%84_9%EC%9B%94_24%EC%9D%BC_%EC%98%A4%EC%A0%84_02_20_11_(1).png?type=w800",
+      "224417620442": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MjBfMzMg/MDAxNzg5ODcxOTI0OTk3.vjbbv305zr034mCZkrctwjOFMZBq048uG1GVpnDiUE8g.kICKIkRODD06VfPuFpGaAKbe984sLoLEOVpoh5tyEEQg.PNG/1.png?type=w800",
+      "224409672297": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MTJfMjYz/MDAxNzg5MjIwMTM3MDY4.reMElXyGBuU5Ofh2vWGkoe-QfGUyWyPW7VnaAu-Mn3wg.hTBZ4T6t5UWiwlO7VzEMYZ9J36QrC7es_LtrczpXOFYg.PNG/ChatGPT_Image_2026%EB%85%84_9%EC%9B%94_11%EC%9D%BC_%EC%98%A4%EC%A0%84_09_25_05.png?type=w800",
+      "224408851909": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MTJfODYg/MDAxNzg5MTQwMTg0MDc2.jBMXYhy_GTooQdOdFYEApjiVlhK5FvpXzo0iIJpyc2Yg.bEuznxp16VD5PyogoIDVV66GChWYjRytIZdYdHBRKzcg.PNG/1.png?type=w400",
+      "224401964119": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MDZfMjcy/MDAxNzg4NjMzMDgyMzU0.-fAgLc4SzeBU9kzIkvTEGPMvnHLN5HIdIcxulH7_pVsg.1pl7uA4_xT7ijPume1u-PY3d8rQJ4c1Jc69AYrul0QMg.PNG/%EC%95%88%EC%96%91%EB%8F%84%EC%84%9C%EA%B4%80_AI_%EC%8A%A4%ED%86%B1%EB%AA%A8%EC%85%98_1%EC%B0%A8%EC%8B%9C_%281%29.png?type=w800",
+      "224402294354": "https://mblogthumb-phinf.pstatic.net/MjAyNjA5MDZfMTAy/MDAxNzg4NjMyNTI5ODU3.Wexh2WN-PKPOztqZmeLXxRbiK1pYAo82PV9EI5WqKw8g.xeAUBBIINWZkTAX50MxJTbjlKG2A4kwNxKoLu9qA4Q4g.PNG/1.png?type=w800",
+      "224394536456": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MjlfMTAw/MDAxNzg3OTc3Njg2MjU3.Tzg6J2owvMdBS9yXlCF1SJOotGuAl9qINFWKceIMP9og.l8wDb787lJLs90s61gM9ELlxu0IuWZ5Ibqg2MrafMvIg.PNG/1.png?type=w800",
+      "224390337534": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MjZfMjM2/MDAxNzg3NjgwOTMzMjAz.EcXmu7Q2ahMibfDp52hi9R-BD4akxX-ujAit_i2CJ4wg.5bKh-nzTcxIKyJV46B3OFAZ-B_K7x5nrdURIav1DTrYg.PNG/1.png?type=w800",
+      "224386931069": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MjJfMTk3/MDAxNzg3MzMyMzM1NTc4.p93LNUn7pZM2yWDjGEayZPWBGShxNVKIX2-S4kOlNncg.vjEgUcfPiKhz7Svuwr-XRWAm6SGWQmlOf1S6ptFOMVcg.PNG/1.png?type=w800",
+      "224385027607": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MjBfMjMw/MDAxNzg3MjM3ODAyNjc2.DMWYuvnFUcGbRw7ZO1mh-_pT_K8qvEOtGAafjL5_AJQg.MyqTDCy0dokHOJ8s4kGje9lnxUmH3tSCVr8uSr90PW4g.PNG/1.png?type=w800",
+      "224376893007": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MTNfMTg5/MDAxNzg2NTQ5MjU5NTI5.gozOVkVXhuJD8b3rIS22rlktZq5GlmSUZo88IytgcCEg.VWiZ5b75Q87zwmrJAmC9o3PbdEO2BOCFOJQNV78wT5cg.PNG/1.png?type=w800",
+      "224379110700": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MTVfNTkg/MDAxNzg2NzMwNzQyNTQ0.fVmsp7n4S8wYvss_1LwOg9NnAmNnVDb8gT9cGCYMdNog.KJtb4Va1s96u69BTeawoBStjSB05hdRRia2YbO-Dw34g.PNG/1.png?type=w800",
+      "224378979737": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MTRfMjc2/MDAxNzg2NzE2NjQ1Nzc4.hfy39g7OtSW3EK_H4HkhfirNAd_0xFVAjLfsueW3kpkg.QI-GAyrQjTN5JN8x-2JmHvrFO82O_eVv-EXMQPw1T1Ug.PNG/1.png?type=w800",
+      "224372363791": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MDhfMjQ5/MDAxNzg2MTkxNzE5MTgy.r30lYbM0NMgX8HjEuZWbc8X0AYnQCJ3symGzyLWy3IIg.7diiNd6ZWz9g27GRWGPfLuscGf2dgHC2OrFL2Vnce9og.PNG/1.png?type=w800",
+      "224370380160": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MDZfMTg3/MDAxNzg2MDE2NTQxMjQ0.rslBXXerOc4Lh_fkZ9TkSyeNHPxLI19Opw19fm02eHMg.EToS5NWJp_BqZ-W-5Xa51n8WADdS_NGJsrJ2d1qeDSIg.PNG/1.png?type=w800",
+      "224372369527": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MDhfMTE0/MDAxNzg2MTkyMjkzOTQ4.HNU5m8MKOK2bjlpjuf1PNMnRKBqUAunBcgGvcQUE7vQg.wBuUaTFpup79RKZT_EyUol1U4aJzk9oLOQHoR_1oyJwg.PNG/1.png?type=w800",
+      "224367285990": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MDRfMTA4/MDAxNzg1NzczNjkyMTUy.xN8aCa7aE4pOfBiAQNoMoUgHTbDcieH8kaf3B0L3dw0g.GIU6FH4jXkZIELIqC3zIC-8XGfeAgceKArxiyzFaJ54g.PNG/1.png?type=w800",
+      "224365247318": "https://mblogthumb-phinf.pstatic.net/MjAyNjA4MDJfMjYg/MDAxNzg1NTk2ODg3NzMx.wbjfCIyVUW1NMfQJ6oRCfSn0wk577Y6JBOZpqX9XLIog.YCBjPaULfNn5DzpUXjIhPHQYMxpup7BEDSGdblnE374g.PNG/1.png?type=w800",
+      "224354917799": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MjNfMjg5/MDAxNzg0NzM1MjEwNjUz.3wYnErygavvCr6TIZhe8u0e3pQfcYHY1sc4vbU-kouQg.qAGtBaV9WaMgl_OszN4Qr2_lrUtmqkTbuzBkC7t4538g.PNG/1.png?type=w800",
+      "224355445287": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MjNfMTg1/MDAxNzg0NzgzODg5MDAy.KwsE70XbL-NAO12JqWDobdLvZRLguOkQPg_53IGYRJAg.tHxMvyvHCnJvGV19L_hnxDMmtW3SWVMec9OftiCjSK0g.PNG/1.png?type=w800",
+      "224351333764": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTlfNjQg/MDAxNzg0NDY3MzAzMTQ4.Ncyc1EuZfzau2MrUjZqR95cLKLWi5P4I8ARYVkKltxog.cMsvb1BdD69hSzG_o45FTWrf0bDfS_NhLAoykpEPCdQg.PNG/1.png?type=w800",
+      "224351182768": "https://mblogthumb-phinf.pstatic.net/MjAyNjA3MTlfNTcg/MDAxNzg0NDUyNzY2NjM1.2kkHHJfdzWs_RMgZ7_7-x4se5uKJgdCLmSlP_tNHopog.ivOvZmTkJXORnubabp6KcKJ6s508maH6yaBL_kKpfHMg.PNG/1.png?type=w800",
+      "224330679127": "https://mblogthumb-phinf.pstatic.net/MjAyNjA2MjlfMzEg/MDAxNzgyNzE0Nzc5MzIy.9i8Svy8gLxeiMtvC_rAdBI_XzoHlzfvxpIKtAfnRBysg.RWYu5Vty6sQQ_F3NFnAZEUQuxQ4NJKXSr4Pp5HbkkHgg.PNG/2.png?type=w800"
     };
     const thumbFor = (link) => classThumbs[String(link).split("/").pop()] || "";
 
     // CLASS — entries with real Notion Tags + blog links
     const classRaw = [
-      { title: "[캡컷] AI와 함께 나만의 응원가 뮤직비디오 만들기 특강", tags: ["AI"], link: "https://blog.naver.com/roadofsmile/224343818642" },
-      { title: "찢어진 단서 카드를 AI로 복원하라! 중랑이음학교 디지털드로잉 탐정단 5차시", tags: ["AI"], link: "https://blog.naver.com/roadofsmile/224343588685" },
-      { title: "[캡컷] 키프레임부터 AI 목소리까지! 숏폼 영상 마스터 특강", tags: ["AI"], link: "https://blog.naver.com/roadofsmile/224339597589" },
-      { title: "디지털드로잉 & 콜라주 수사보드 만들기! 중랑이음학교 디지털드로잉 탐정단 4회차", tags: ["AI"], link: "https://blog.naver.com/roadofsmile/224339005703" },
-      { title: "[캡컷] 내 가방 속엔 뭐가 있을까? 개성 만점 왓츠인마이백 숏폼 영상 기획부터 편집까지", tags: ["AI"], link: "https://blog.naver.com/roadofsmile/224333669280" },
-      { title: "AI 작가와 함께 다시 쓰는 〈아기장수 우투리〉 — 지역설화 인형극 만들기", tags: ["AI", "Puppet Theater", "Storytelling"], link: "https://blog.naver.com/roadofsmile/224173094465" },
-      { title: "“막막한 대본부터 캐릭터까지” 인형극 예술교육, AI로 날개를 달다 (ARTE 해커톤 연구노트)", tags: ["AI", "Puppet Theater"], link: "https://blog.naver.com/roadofsmile/224173136215" },
-      { title: "우리 아이가 동화 속 주인공이 된다고? — AI 활용 숏폼 동화 창작 수업", tags: ["AI", "Storytelling"], link: "https://blog.naver.com/roadofsmile/224172967278" },
-      { title: "중랑이음학교 디지털드로잉 탐정단 (with 사잇소리디지털예술교육협회)", tags: ["Storytelling"], link: "https://blog.naver.com/roadofsmile/224315944510" },
-      { title: "미리캔버스 AI로 멋지게 만드는 동아리 홍보 포스터 제작 특강", tags: ["MiriCanvas", "AI"], link: "https://blog.naver.com/roadofsmile/224249690766" },
-      { title: "초등학생도 쉽게! 나만의 디지털 명함 만들기 특강", tags: ["MiriCanvas"], link: "https://blog.naver.com/roadofsmile/224240130842" },
-      { title: "AI와 함께하는 자기소개 PPT 만들기", tags: ["MiriCanvas", "AI"], link: "https://blog.naver.com/roadofsmile/224256904047" },
-      { title: "AI 에듀테크 마스터! 먼나라 이웃나라 소개하는 발표 자료 만들기", tags: ["Canva", "Gemini", "AI"], link: "https://blog.naver.com/roadofsmile/224281534381" },
-      { title: "나만의 세계여행 계획표 만들기 — 캔바 템플릿 응용 디자인", tags: ["Canva"], link: "https://blog.naver.com/roadofsmile/224265796519" },
-      { title: "2056년의 내가 편지를 보낸다면? AI로 미래의 내가 보내는 편지 만들기", tags: ["Canva", "AI"], link: "https://blog.naver.com/roadofsmile/224257806625" }
+      {
+        "title": "이마트 문화센터 · 캐릭터 창작과 바이브 코딩 동화책",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224500331560"
+      },
+      {
+        "title": "다섯 단어로 만드는 AI 그림동화와 자체 개발 웹앱",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224493938008"
+      },
+      {
+        "title": "시니어를 위한 ChatGPT와 Dots 여행·요리 실습",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224493910346"
+      },
+      {
+        "title": "내가 그린 캐릭터가 주인공인 AI 동화책",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224487723652"
+      },
+      {
+        "title": "어르신들과 함께 알아본 생활 속 인공지능",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224477381633"
+      },
+      {
+        "title": "화성상신중학교 · 클레이 인형으로 만든 AI 스톱모션",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224477360916"
+      },
+      {
+        "title": "이마트 가든5점 · 프롬프트부터 카드뉴스까지",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224476590791"
+      },
+      {
+        "title": "시니어 AI 요리 교실과 음식 이상형 월드컵",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224467371567"
+      },
+      {
+        "title": "화성상신중학교 · 그린스크린으로 애니메이션 만들기",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224464156631"
+      },
+      {
+        "title": "마천데이케어센터 · 내 이름으로 노래 만들기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224459228472"
+      },
+      {
+        "title": "Google Flow로 만드는 나만의 숏폼 애니메이션",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224457747174"
+      },
+      {
+        "title": "마천데이케어센터 · 색칠한 그림을 AI로 표현하기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224450908980"
+      },
+      {
+        "title": "화성상신중학교 · 직접 촬영하는 스톱모션 애니메이션",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224444331798"
+      },
+      {
+        "title": "네이버 거리뷰와 AI로 떠나는 우리 지역 시간여행",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224444216627"
+      },
+      {
+        "title": "Suno로 어르신들의 이야기를 노래로 만들기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224436740028"
+      },
+      {
+        "title": "학생과 교사가 함께하는 스톱모션 캐릭터 기획",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224434725524"
+      },
+      {
+        "title": "시니어를 위한 카카오톡 AI 프로필 만들기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224430644762"
+      },
+      {
+        "title": "사진 한 장으로 만드는 추석 이야기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224421459653"
+      },
+      {
+        "title": "AI로 꾸미는 추석 인사 편지",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224417620442"
+      },
+      {
+        "title": "시니어 미디어 수업 · AI로 만든 영상 구별하기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224409672297"
+      },
+      {
+        "title": "안양어린이도서관 · 내 얼굴로 애니메이션 만들기",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224408851909"
+      },
+      {
+        "title": "CapCut으로 편집하는 시니어 노래자랑 영상",
+        "tags": [
+          "Video"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224402294354"
+      },
+      {
+        "title": "안양어린이도서관 · 클레이 스톱모션",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224401964119"
+      },
+      {
+        "title": "마천데이케어센터 · AI와 끝말잇기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224394536456"
+      },
+      {
+        "title": "휘경행복도서관 · 원목 인형으로 만든 스톱모션",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224390337534"
+      },
+      {
+        "title": "시니어 미디어 수업 · 유튜브 사연의 사실 확인",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224386931069"
+      },
+      {
+        "title": "휘경행복도서관 · 우리 집에 필요한 로봇 상상하기",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224385027607"
+      },
+      {
+        "title": "시니어 디지털 생활 입문 · 에뮬레이터와 앱스토어",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224379110700"
+      },
+      {
+        "title": "디지털드로잉 탐정단 · AR 전시회와 파우치 제작",
+        "tags": [
+          "AR"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224378979737"
+      },
+      {
+        "title": "AI 스톱모션 스튜디오 · 내 얼굴이 주인공이 되는 마법",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224376893007"
+      },
+      {
+        "title": "시니어 AI 디지털 미디어 교실 · AI야, 안녕!",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224372369527"
+      },
+      {
+        "title": "디지털드로잉 탐정단 · 움직이는 AR 그림과 머그컵",
+        "tags": [
+          "AR"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224372363791"
+      },
+      {
+        "title": "동화 속 캐릭터와 무대를 클레이로 만들기",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224370380160"
+      },
+      {
+        "title": "디지털드로잉 탐정단 · 움직이는 이모티콘 만들기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224367285990"
+      },
+      {
+        "title": "AI 동화 요정과 함께 클레이 인형 만들기",
+        "tags": [
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224365247318"
+      },
+      {
+        "title": "디지털드로잉 탐정단 · Canva로 중랑구 소식지 만들기",
+        "tags": [
+          "AI",
+          "Canva"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224355445287"
+      },
+      {
+        "title": "AI 스톱모션 스튜디오 · 손그림에 움직임 더하기",
+        "tags": [
+          "Video",
+          "Storytelling",
+          "Animation"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224354917799"
+      },
+      {
+        "title": "이화여대 문화예술교육원 · 수업에서 영화제까지, 우투리 제작기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224351333764"
+      },
+      {
+        "title": "디지털드로잉 탐정단 · 손그림을 AI 애니메이션으로 만들기",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224351182768"
+      },
+      {
+        "title": "[캡컷] AI와 함께 나만의 응원가 뮤직비디오 만들기 특강",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224343818642"
+      },
+      {
+        "title": "찢어진 단서 카드를 AI로 복원하라! 중랑이음학교 디지털드로잉 탐정단 5차시",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224343588685"
+      },
+      {
+        "title": "[캡컷] 키프레임부터 AI 목소리까지! 숏폼 영상 마스터 특강",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224339597589"
+      },
+      {
+        "title": "디지털드로잉 & 콜라주 수사보드 만들기! 중랑이음학교 디지털드로잉 탐정단 4회차",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224339005703"
+      },
+      {
+        "title": "[캡컷] 내 가방 속엔 뭐가 있을까? 개성 만점 왓츠인마이백 숏폼 영상 기획부터 편집까지",
+        "tags": [
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224333669280"
+      },
+      {
+        "title": "디지털드로잉 탐정단 · 사라진 랜드마크와 몽타주 그리기",
+        "tags": [
+          "Storytelling"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224330679127"
+      },
+      {
+        "title": "중랑이음학교 디지털드로잉 탐정단 (with 사잇소리디지털예술교육협회)",
+        "tags": [
+          "Storytelling"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224315944510"
+      },
+      {
+        "title": "AI 에듀테크 마스터! 먼나라 이웃나라 소개하는 발표 자료 만들기",
+        "tags": [
+          "Canva",
+          "Gemini",
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224281534381"
+      },
+      {
+        "title": "나만의 세계여행 계획표 만들기 — 캔바 템플릿 응용 디자인",
+        "tags": [
+          "Canva"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224265796519"
+      },
+      {
+        "title": "2056년의 내가 편지를 보낸다면? AI로 미래의 내가 보내는 편지 만들기",
+        "tags": [
+          "Canva",
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224257806625"
+      },
+      {
+        "title": "AI와 함께하는 자기소개 PPT 만들기",
+        "tags": [
+          "MiriCanvas",
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224256904047"
+      },
+      {
+        "title": "미리캔버스 AI로 멋지게 만드는 동아리 홍보 포스터 제작 특강",
+        "tags": [
+          "MiriCanvas",
+          "AI"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224249690766"
+      },
+      {
+        "title": "초등학생도 쉽게! 나만의 디지털 명함 만들기 특강",
+        "tags": [
+          "MiriCanvas"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224240130842"
+      },
+      {
+        "title": "“막막한 대본부터 캐릭터까지” 인형극 예술교육, AI로 날개를 달다 (ARTE 해커톤 연구노트)",
+        "tags": [
+          "AI",
+          "Puppet Theater"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224173136215"
+      },
+      {
+        "title": "AI 작가와 함께 다시 쓰는 〈아기장수 우투리〉 — 지역설화 인형극 만들기",
+        "tags": [
+          "AI",
+          "Puppet Theater",
+          "Storytelling"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224173094465"
+      },
+      {
+        "title": "우리 아이가 동화 속 주인공이 된다고? — AI 활용 숏폼 동화 창작 수업",
+        "tags": [
+          "AI",
+          "Storytelling"
+        ],
+        "link": "https://blog.naver.com/roadofsmile/224172967278"
+      }
     ];
     const classList = classRaw.map(c => ({ ...c, thumb: thumbFor(c.link) }));
     // Notion Tag options (board view groups by these)
     const tagMeta = [
-      { key: "AI", label: "AI" },
-      { key: "Puppet Theater", label: "Puppet" },
-      { key: "Storytelling", label: "Storytelling" },
-      { key: "MiriCanvas", label: "Miricanvas" },
-      { key: "Canva", label: "Canva" },
-      { key: "Gemini", label: "Gemini" }
+      {
+        "key": "AI",
+        "label": "AI"
+      },
+      {
+        "key": "Puppet Theater",
+        "label": "Puppet"
+      },
+      {
+        "key": "Storytelling",
+        "label": "Storytelling"
+      },
+      {
+        "key": "MiriCanvas",
+        "label": "Miricanvas"
+      },
+      {
+        "key": "Canva",
+        "label": "Canva"
+      },
+      {
+        "key": "Gemini",
+        "label": "Gemini"
+      },
+      {
+        "key": "Animation",
+        "label": "애니메이션"
+      },
+      {
+        "key": "Video",
+        "label": "영상 편집"
+      },
+      {
+        "key": "AR",
+        "label": "AR"
+      }
     ];
     const labelOf = (k) => (tagMeta.find(m => m.key === k) || { label: k }).label;
     const sel = this.state.selectedTags || [];
     const allActive = sel.length === 0;
-    const toggleTag = (key) => { const s = this.state.selectedTags || []; this.setState({ selectedTags: s.includes(key) ? s.filter(x => x !== key) : [...s, key] }); };
-    const clearTags = () => this.setState({ selectedTags: [] });
+    const toggleTag = (key) => { const s = this.state.selectedTags || []; this.setState({ lessonLimit:6, selectedTags: s.includes(key) ? s.filter(x => x !== key) : [...s, key] }); };
+    const clearTags = () => this.setState({ lessonLimit:6, selectedTags: [] });
     // Filter chips are an interactive control → render reactively via createElement
     const chipBaseObj = { display: "inline-flex", alignItems: "center", gap: "7px", padding: "11px 18px", borderRadius: "100px", fontSize: "15px", fontWeight: 700, letterSpacing: "-0.3px", cursor: "pointer", fontFamily: "inherit", transition: "all .15s ease" };
     const onObj = Object.assign({}, chipBaseObj, { background: accent, color: "#fff", border: "1.5px solid " + accent });
     const offObj = Object.assign({}, chipBaseObj, { background: "#fff", color: "#14141a", border: "1.5px solid #e3e3ea" });
-    const chip = (key, label, active, onClick, count) => h("button", { key: key, type: "button", onClick: onClick, style: active ? onObj : offObj },
+    const chip = (key, label, active, onClick, count) => h("button", { key: key, type: "button", onClick: onClick, "aria-pressed": active, style: active ? onObj : offObj },
       label,
       count != null ? h("span", { style: { opacity: 0.6, fontWeight: 600 } }, count) : null
     );
@@ -920,9 +2137,7 @@ class Component extends DCLogic {
         )
       );
     };
-    const classGrid = h("div", { className: "doeun-accordion-grid" },
-      filteredClasses.map((c, i) => classCard(c, i))
-    );
+    const classGrid = gallery("lessonLimit","교육 기록",filteredClasses,classCard);
 
     return {
       accent, showEducation, grants, grantsList, awardsList, tagDeck, classGrid, classCount, worksGrid, count: projects.length,

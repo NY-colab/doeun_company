@@ -34,7 +34,8 @@ permalink: /director/
 
 **연출** · AI 뮤지컬 애니메이션
 
-뉴욕국제영화제(New York International Film Awards)에서 **최우수 AI 영화상, 최우수 뮤지컬 영화상, 최우수 신인 감독상**을 받았습니다.
+뉴욕국제영화제(New York International Film Awards)에서 **최우수 AI 영화상, 최우수 뮤지컬 영화상, 최우수 신인 감독상**을 받았습니다.<br>
+SIGGRAPH Asia AI Film Frontiers에서 **Semi-Finalist**에 올랐습니다.
 
 [중앙일보 · 도은컴퍼니 김나영 감독의 뉴욕국제영화제 3관왕](https://www.joongang.co.kr/article/25429660)<br>
 [New York International Film Awards · Na-yeong Kim 인터뷰](https://newyorkinternationalfilmawards.com/na-yeong-kim/)<br>
@@ -67,3 +68,31 @@ permalink: /director/
 [넥스트 AI 영화제 · 공식 상영작 목록](https://nextaicontent.kr/film-festival)<br>
 [중앙대학교 · 김나영 감독 인터뷰](https://news.cau.ac.kr/cms/FR_CON/BoardView.do?BBS_SEQ=258&BOARD_CATEGORY_NO=&BOARD_SEQ=2&CONTENTS_NO=&MENU_ID=20&SITE_NO=5)<br>
 [FilmFreeway · 작품과 제작진](https://filmfreeway.com/MyDearFox)
+
+## 지역 설화와 공공 캠페인
+
+### Dada Suwon(多多水原)
+
+2026 수원문화재단 수원미디어센터 지역미디어사업에 선정된 지역 설화 AI 애니메이션 뮤직비디오 프로젝트입니다.<br>
+김나영 감독이 총괄 PD를 맡았습니다.
+
+**2026 경기문화재단 경기마을미디어 공모전**
+
+- 〈효암(孝巖)〉 **신인상** · 김나영 연출·제작
+- 〈바보사위의 글짓기〉 **최우수상** · 김나영 기획·스토리 자문
+
+### 여기는 국가상징구역!
+
+AI 애니메이션 뮤직비디오 〈여기는 국가상징구역!〉이 행정중심복합도시건설청 「모두가 함께 만드는 국가상징구역 숏폼 영상 공모전」에서 수상했습니다.
+
+[도은컴퍼니 · 〈여기는 국가상징구역!〉 제작기](https://blog.naver.com/roadofsmile/224464698245)<br>
+[행정중심복합도시건설청 · 공모전 수상작 소개](https://blog.naver.com/macc2030/224481740744)
+
+## 디지털예술교육과 창작 활동
+
+- 2026 경기도인재개발원 공인 등록 강사
+- 2026 서울특별시 AI디지털배움터 공식 강사
+- 2026 서울시동부교육지원청 지역연계 교육프로그램 〈나는야 디지털 역사 그림책 작가!〉 선정
+- 2026 화성시문화관광재단 AI 뉴미디어 프로젝트 AI 광고 & 애니메이션 분야 선정
+
+[도은컴퍼니 교육 기록](../#class)
